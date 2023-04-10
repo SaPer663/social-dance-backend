@@ -1,0 +1,7 @@
+# PostgreSQL
+# ------------------------------------------------------------------------------
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=social_dance
+POSTGRES_USER=HDZAzWegdKKMECoQMzmgbKCzVhsGBJJM
+POSTGRES_PASSWORD=0L2l4xzhe805M9REsFTuRJCQIRMyFrm7CdTXBDBeRbRiBnJzu0iwr9IJmSQORNnT
