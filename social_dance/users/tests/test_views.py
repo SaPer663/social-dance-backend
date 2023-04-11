@@ -11,11 +11,7 @@ from django.urls import reverse
 from social_dance.users.forms import UserAdminChangeForm
 from social_dance.users.models import User
 from social_dance.users.tests.factories import UserFactory
-from social_dance.users.views import (
-    UserRedirectView,
-    UserUpdateView,
-    user_detail_view,
-)
+from social_dance.users.views import UserRedirectView, UserUpdateView, user_detail_view
 
 pytestmark = pytest.mark.django_db
 
