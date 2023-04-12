@@ -1,7 +1,9 @@
+from __future__ import annotations
+
 import pytest
 
-from social_dance.users.models import User
-from social_dance.users.tests.factories import UserFactory
+from apps.users.models import User
+from apps.users.tests.factories import UserFactory
 
 
 @pytest.fixture(autouse=True)

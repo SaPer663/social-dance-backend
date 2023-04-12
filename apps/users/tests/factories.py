@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from collections.abc import Sequence
 from typing import Any
 
@@ -7,9 +9,9 @@ from factory.django import DjangoModelFactory
 
 
 class UserFactory(DjangoModelFactory):
-    username = Faker("user_name")
-    email = Faker("email")
-    name = Faker("name")
+    username = Faker('user_name')
+    email = Faker('email')
+    name = Faker('name')
 
     @post_generation
     def password(self, create: bool, extracted: Sequence[Any], **kwargs):
@@ -17,16 +19,16 @@ class UserFactory(DjangoModelFactory):
             extracted
             if extracted
             else Faker(
-                "password",
+                'password',
                 length=42,
                 special_chars=True,
                 digits=True,
                 upper_case=True,
                 lower_case=True,
-            ).evaluate(None, None, extra={"locale": None})
+            ).evaluate(None, None, extra={'locale': None})
         )
         self.set_password(password)
 
     class Meta:
         model = get_user_model()
-        django_get_or_create = ["username"]
+        django_get_or_create = ['username']

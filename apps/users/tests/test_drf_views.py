@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import pytest
 from rest_framework.test import APIRequestFactory
 
-from social_dance.users.api.views import UserViewSet
-from social_dance.users.models import User
+from apps.users.api.views import UserViewSet
+from apps.users.models import User
 
 
 class TestUserViewSet:
@@ -12,7 +14,7 @@ class TestUserViewSet:
 
     def test_get_queryset(self, user: User, api_rf: APIRequestFactory):
         view = UserViewSet()
-        request = api_rf.get("/fake-url/")
+        request = api_rf.get('/fake-url/')
         request.user = user
 
         view.request = request
@@ -21,7 +23,7 @@ class TestUserViewSet:
 
     def test_me(self, user: User, api_rf: APIRequestFactory):
         view = UserViewSet()
-        request = api_rf.get("/fake-url/")
+        request = api_rf.get('/fake-url/')
         request.user = user
 
         view.request = request
@@ -29,7 +31,7 @@ class TestUserViewSet:
         response = view.me(request)  # type: ignore
 
         assert response.data == {
-            "username": user.username,
-            "name": user.name,
-            "url": f"http://testserver/api/users/{user.username}/",
+            'username': user.username,
+            'name': user.name,
+            'url': f'http://testserver/api/users/{user.username}/',
         }

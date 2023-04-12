@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from allauth.account.forms import SignupForm
 from allauth.socialaccount.forms import SignupForm as SocialSignupForm
 from django.contrib.auth import forms as admin_forms
@@ -21,9 +23,7 @@ class UserAdminCreationForm(admin_forms.UserCreationForm):
     class Meta(admin_forms.UserCreationForm.Meta):
         model = User
 
-        error_messages = {
-            "username": {"unique": _("This username has already been taken.")}
-        }
+        error_messages = {'username': {'unique': _('This username has already been taken.')}}
 
 
 class UserSignupForm(SignupForm):

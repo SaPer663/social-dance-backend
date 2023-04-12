@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import pytest
 from celery.result import EagerResult
 
-from social_dance.users.tasks import get_users_count
-from social_dance.users.tests.factories import UserFactory
+from apps.users.tasks import get_users_count
+from apps.users.tests.factories import UserFactory
 
 pytestmark = pytest.mark.django_db
 
