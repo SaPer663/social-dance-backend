@@ -181,7 +181,7 @@ TEMPLATES = [
                 'django.template.context_processors.static',
                 'django.template.context_processors.tz',
                 'django.contrib.messages.context_processors.messages',
-                'social_dance.users.context_processors.allauth_settings',
+                'apps.users.context_processors.allauth_settings',
             ]
         },
     }
@@ -232,14 +232,8 @@ MANAGERS = ADMINS
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
-    'formatters': {
-        'verbose': {
-            'format': '%(levelname)s %(asctime)s %(module)s ' '%(process)d %(thread)d %(message)s'
-        }
-    },
-    'handlers': {
-        'console': {'level': 'DEBUG', 'class': 'logging.StreamHandler', 'formatter': 'verbose'}
-    },
+    'formatters': {'verbose': {'format': '%(levelname)s %(asctime)s %(module)s ' '%(process)d %(thread)d %(message)s'}},
+    'handlers': {'console': {'level': 'DEBUG', 'class': 'logging.StreamHandler', 'formatter': 'verbose'}},
     'root': {'level': 'INFO', 'handlers': ['console']},
 }
 
@@ -287,13 +281,13 @@ ACCOUNT_EMAIL_REQUIRED = True
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
 ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
-ACCOUNT_ADAPTER = 'social_dance.users.adapters.AccountAdapter'
+ACCOUNT_ADAPTER = 'apps.users.adapters.AccountAdapter'
 # https://django-allauth.readthedocs.io/en/latest/forms.html
-ACCOUNT_FORMS = {'signup': 'social_dance.users.forms.UserSignupForm'}
+ACCOUNT_FORMS = {'signup': 'apps.users.forms.UserSignupForm'}
 # https://django-allauth.readthedocs.io/en/latest/configuration.html
-SOCIALACCOUNT_ADAPTER = 'social_dance.users.adapters.SocialAccountAdapter'
+SOCIALACCOUNT_ADAPTER = 'apps.users.adapters.SocialAccountAdapter'
 # https://django-allauth.readthedocs.io/en/latest/forms.html
-SOCIALACCOUNT_FORMS = {'signup': 'social_dance.users.forms.UserSocialSignupForm'}
+SOCIALACCOUNT_FORMS = {'signup': 'apps.users.forms.UserSocialSignupForm'}
 
 # django-rest-framework
 # -------------------------------------------------------------------------------
