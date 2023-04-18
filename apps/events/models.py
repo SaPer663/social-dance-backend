@@ -39,7 +39,7 @@ class EventDanceStyle(CoreModel):
         verbose_name_plural = 'Танцевальные направления на мероприятиях'
 
     def __str__(self) -> str:
-        return f'{self.event.name} - {self.dance_style.name}'
+        return f'{self.event.title} - {self.dance_style.name}'
 
 
 class DanceStyle(CoreModel):
@@ -64,6 +64,14 @@ class EventDateTime(CoreModel):
     end_date = models.DateField('дата окончания', blank=True, null=True)
     end_time = models.TimeField('время окончания', blank=True, null=True)
 
+    class Meta:
+        ordering = ('start_date',)
+        verbose_name = 'Дата и время мероприятия'
+        verbose_name_plural = 'Дата и время мероприятий'
+
+    def __str__(self) -> str:
+        return f'{self.start_date}'
+
 
 class Event(CoreModel):
     """Модель данных о танцевальном событии."""
@@ -77,15 +85,15 @@ class Event(CoreModel):
     organizer = models.ForeignKey(User, on_delete=models.CASCADE, related_name='events', verbose_name='организатор')
     title = models.CharField('название', max_length=255)
     description = models.TextField('описание')
-    city = models.CharField('название', max_length=150)
+    city = models.CharField('город', max_length=150)
     address = models.CharField('адрес', max_length=255, blank=True, null=True)
     place_name = models.CharField('место проведения', max_length=255, blank=True, null=True)
-    contact_phone = models.CharField('адрес', max_length=12, blank=True, null=True)
+    contact_phone = models.CharField('телефон', max_length=12, blank=True, null=True)
     contact_url = models.URLField('ссылка для контакта', blank=True, null=True)
     event_url = models.URLField('ссылка для мероприятие', blank=True, null=True)
     is_published = models.BooleanField('опубликованное', default=False)
     is_active = models.BooleanField('активное', default=True)
-    banner = models.ImageField('баннер', upload_to='events/')
+    banner = models.ImageField('баннер', upload_to='events/', blank=True, null=True)
     event_date_time = models.ForeignKey(
         EventDateTime, on_delete=models.CASCADE, related_name='events', verbose_name='дата и время мероприятия'
     )
