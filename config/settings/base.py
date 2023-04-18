@@ -74,6 +74,7 @@ THIRD_PARTY_APPS = [
 ]
 
 LOCAL_APPS = [
+    'apps.events',
     'apps.users',
     # Your stuff: custom apps go here
 ]
