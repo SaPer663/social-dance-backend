@@ -1,15 +1,6 @@
 from django.contrib import admin
 
-from apps.events.models import DanceStyle, Event, EventDanceStyle, EventDateTime, EventType
-
-
-@admin.register(EventDateTime)
-class EventDateTimeAdmin(admin.ModelAdmin):
-    """Админка модели время и дата мероприятия."""
-
-    list_display = ('start_date', 'start_time', 'end_date', 'end_time')
-    list_filter = ('start_date', 'start_time')
-    search_fields = ('start_date', 'start_time', 'end_date', 'end_time')
+from apps.events.models import DanceStyle, Event, EventDanceStyle, EventType
 
 
 @admin.register(EventType)
@@ -50,7 +41,6 @@ class EventAdmin(admin.ModelAdmin):
         'event_url',
         'is_published',
         'is_active',
-        'event_date_time',
     )
     inlines = (EventDanceStyleInline,)
     search_fields = ('email', 'first_name', 'last_name', 'phone', 'city', 'school')
