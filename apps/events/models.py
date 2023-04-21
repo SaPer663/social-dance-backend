@@ -9,7 +9,7 @@ User = get_user_model()
 class EventType(CoreModel):
     """Модель данных о разновидности(фестиваль, соревнование и т.д.) мереоприятия."""
 
-    name = models.CharField('название', max_length=255, null=True, blank=True)
+    name = models.CharField('название', max_length=255, unique=True)
 
     class Meta:
         ordering = ('name',)
@@ -45,7 +45,7 @@ class EventDanceStyle(CoreModel):
 class DanceStyle(CoreModel):
     """Модель данных о танцевальном направлении."""
 
-    name = models.CharField('название', max_length=255)
+    name = models.CharField('название', max_length=255, unique=True)
 
     class Meta:
         ordering = ('name',)
@@ -54,23 +54,6 @@ class DanceStyle(CoreModel):
 
     def __str__(self) -> str:
         return self.name
-
-
-class EventDateTime(CoreModel):
-    """Модель данных о дате и времени танцевального мероприятия."""
-
-    start_date = models.DateField('дата начала', blank=True, null=True)
-    start_time = models.TimeField('время начала', blank=True, null=True)
-    end_date = models.DateField('дата окончания', blank=True, null=True)
-    end_time = models.TimeField('время окончания', blank=True, null=True)
-
-    class Meta:
-        ordering = ('start_date',)
-        verbose_name = 'Дата и время мероприятия'
-        verbose_name_plural = 'Дата и время мероприятий'
-
-    def __str__(self) -> str:
-        return f'{self.start_date}'
 
 
 class Event(CoreModel):
@@ -94,9 +77,10 @@ class Event(CoreModel):
     is_published = models.BooleanField('опубликованное', default=False)
     is_active = models.BooleanField('активное', default=True)
     banner = models.ImageField('баннер', upload_to='events/', blank=True, null=True)
-    event_date_time = models.ForeignKey(
-        EventDateTime, on_delete=models.CASCADE, related_name='events', verbose_name='дата и время мероприятия'
-    )
+    start_date = models.DateField('дата начала', blank=True, null=True)
+    start_time = models.TimeField('время начала', blank=True, null=True)
+    end_date = models.DateField('дата окончания', blank=True, null=True)
+    end_time = models.TimeField('время окончания', blank=True, null=True)
 
     class Meta:
         ordering = ('-created_at',)
