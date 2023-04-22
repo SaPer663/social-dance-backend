@@ -1,7 +1,8 @@
 from django.contrib.auth import get_user_model
+from django.shortcuts import get_object_or_404
 from rest_framework import serializers
 
-from apps.events.models import DanceStyle, Event, EventType
+from apps.events.models import DanceStyle, Event, EventDanceStyle, EventType
 
 User = get_user_model()
 
@@ -12,15 +13,15 @@ class DanceStyleSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = DanceStyle
-        fields = ('name',)
+        fields = ('id', 'name')
 
 
 class EventSerializer(serializers.ModelSerializer):
     """Сериализатор данных о мероприятии."""
 
-    event_type = serializers.SlugRelatedField(slug_field='name', queryset=EventType.objects)
+    # event_type = serializers.SlugRelatedField(slug_field='name', queryset=EventType.objects)
     organizer = serializers.ReadOnlyField(source='organizer.school.name')
-    dance_styles = DanceStyleSerializer(many=True, read_only=True)
+    dance_styles = serializers.PrimaryKeyRelatedField(many=True, queryset=DanceStyle.objects)
 
     class Meta:
         model = Event
@@ -43,6 +44,27 @@ class EventSerializer(serializers.ModelSerializer):
             'end_date',
             'end_time',
         )
+
+    def to_representation(self, instance):
+        self.fields['dance_styles'] = DanceStyleSerializer(many=True)
+        self.fields['event_type'] = serializers.SlugRelatedField(slug_field='name', queryset=EventType.objects)
+        return super().to_representation(instance)
+
+    def create(self, validated_data: dict) -> Event:
+        dance_styles = validated_data.pop('dance_styles')
+        event = Event.objects.create(**validated_data)
+        for dance_style in set(dance_styles):
+            curent_dance_style = get_object_or_404(DanceStyle, name=dance_style)
+            EventDanceStyle.objects.create(event=event, dance_style=curent_dance_style)
+        return event
+
+    def update(self, instance: Event, validated_data: dict) -> Event:
+        dance_styles = validated_data.pop('dance_styles')
+        event = super().update(instance, validated_data)
+        for dance_style in set(dance_styles):
+            curent_dance_style = get_object_or_404(DanceStyle, name=dance_style)
+            EventDanceStyle.objects.create(event=event, dance_style=curent_dance_style)
+        return event
 
 
 class EventTypeSerializer(serializers.ModelSerializer):
