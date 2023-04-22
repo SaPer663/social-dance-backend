@@ -1,0 +1,105 @@
+version: '3'
+
+volumes:
+  social_dance_local_postgres_data: {}
+  social_dance_local_postgres_data_backups: {}
+  production_django_media: {}
+
+services:
+  django: &django
+    build:
+      context: .
+      dockerfile: ./compose/local/django/Dockerfile
+    image: social_dance_local_django
+    container_name: social_dance_local_django
+    depends_on:
+      - postgres
+      # - redis
+      # - mailhog
+    volumes:
+      - .:/app:z
+      - production_django_media:/app/social_dance/media
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    ports:
+      - "8000:8000"
+    command: /start
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./compose/production/postgres/Dockerfile
+    image: social_dance_production_postgres
+    container_name: social_dance_local_postgres
+    volumes:
+      - social_dance_local_postgres_data:/var/lib/postgresql/data
+      - social_dance_local_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.local/.postgres
+
+  nginx:
+    build:
+      context: .
+      dockerfile: ./compose/production/nginx/Dockerfile
+    image: social_dance_local_nginx
+    depends_on:
+      - django
+    volumes:
+      - production_django_media:/usr/share/nginx/media:ro
+
+  # docs:
+  #   image: social_dance_local_docs
+  #   container_name: social_dance_local_docs
+  #   build:
+  #     context: .
+  #     dockerfile: ./compose/local/docs/Dockerfile
+  #   env_file:
+  #     - ./.envs/.local/.django
+  #   volumes:
+  #     - ./docs:/docs:z
+  #     - ./config:/app/config:z
+  #     - ./social_dance:/app/social_dance:z
+  #   ports:
+  #     - "9000:9000"
+  #   command: /start-docs
+
+  # mailhog:
+  #   image: mailhog/mailhog:v1.0.0
+  #   container_name: social_dance_local_mailhog
+  #   ports:
+  #     - "8025:8025"
+
+  # redis:
+  #   image: redis:6
+  #   container_name: social_dance_local_redis
+
+  # celeryworker:
+  #   <<: *django
+  #   image: social_dance_local_celeryworker
+  #   container_name: social_dance_local_celeryworker
+  #   depends_on:
+  #     - redis
+  #     - postgres
+  #     - mailhog
+  #   ports: []
+  #   command: /start-celeryworker
+
+  # celerybeat:
+  #   <<: *django
+  #   image: social_dance_local_celerybeat
+  #   container_name: social_dance_local_celerybeat
+  #   depends_on:
+  #     - redis
+  #     - postgres
+  #     - mailhog
+  #   ports: []
+  #   command: /start-celerybeat
+
+  # flower:
+  #   <<: *django
+  #   image: social_dance_local_flower
+  #   container_name: social_dance_local_flower
+  #   ports:
+  #     - "5555:5555"
+  #   command: /start-flower
