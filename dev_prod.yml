@@ -1,0 +1,48 @@
+version: '3'
+
+volumes:
+  social_dance_dev_prod_postgres_data: {}
+  social_dance_dev_prod_postgres_data_backups: {}
+  dev_prod_django_media: {}
+  dev_prod_django_static: {}
+
+services:
+  django: &django
+    image: kalyagina/social_dance_dev_prod_django:latest
+    container_name: social_dance_dev_prod_django
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    volumes:
+      - dev_prod_django_media:/app/social_dance/media
+      - dev_prod_django_static:/app/social_dance/staticfiles
+    env_file:
+      - ./.envs/.dev_prod/.django
+      - ./.envs/.dev_prod/.postgres
+    command: /start
+
+  postgres:
+    image: kalyagina/social_dance_production_postgres:latest
+    container_name: social_dance_dev_prod_postgres
+    restart: unless-stopped
+    volumes:
+      - social_dance_dev_prod_postgres_data:/var/lib/postgresql/data
+      - social_dance_dev_prod_postgres_data_backups:/backups
+    env_file:
+      - ./.envs/.dev_prod/.postgres
+
+  nginx:
+    image: kalyagina/social_dance_dev_prod_nginx:latest
+    restart: unless-stopped
+    container_name: social_dance_dev_prod_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./compose/dev_prod/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./compose/dev_prod/nginx/ssl-params.conf:/etc/nginx/ssl-params.conf
+      - dev_prod_django_media:/usr/share/nginx/media:ro
+      - dev_prod_django_static:/usr/share/nginx/static:ro
+      - ./logs/:/var/log/nginx/
+    env_file:
+      - ./.envs/.dev_prod/.nginx
