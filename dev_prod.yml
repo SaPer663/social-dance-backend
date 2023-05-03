@@ -17,8 +17,7 @@ services:
       - dev_prod_django_media:/app/social_dance/media
       - dev_prod_django_static:/app/social_dance/staticfiles
     env_file:
-      - ./.envs/.dev_prod/.django
-      - ./.envs/.dev_prod/.postgres
+      - ./.env
     command: /start
 
   postgres:
@@ -29,7 +28,7 @@ services:
       - social_dance_dev_prod_postgres_data:/var/lib/postgresql/data
       - social_dance_dev_prod_postgres_data_backups:/backups
     env_file:
-      - ./.envs/.dev_prod/.postgres
+      - ./.env
 
   nginx:
     image: kalyagina/social_dance_dev_prod_nginx:latest
@@ -45,4 +44,4 @@ services:
       - dev_prod_django_static:/usr/share/nginx/static:ro
       - ./logs/:/var/log/nginx/
     env_file:
-      - ./.envs/.dev_prod/.nginx
+      - ./.env
