@@ -12,7 +12,7 @@ class EventType(CoreModel):
     name = models.CharField('название', max_length=255, unique=True)
 
     class Meta:
-        ordering = ('name',)
+        ordering = ('pk',)
         verbose_name = 'Тип события'
         verbose_name_plural = 'Типы событий'
 
@@ -48,7 +48,7 @@ class DanceStyle(CoreModel):
     name = models.CharField('название', max_length=255, unique=True)
 
     class Meta:
-        ordering = ('name',)
+        ordering = ('pk',)
         verbose_name = 'Танцевальное направление'
         verbose_name_plural = 'Танцевальные направления'
 

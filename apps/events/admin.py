@@ -40,7 +40,19 @@ class EventAdmin(admin.ModelAdmin):
         'contact_url',
         'event_url',
         'is_published',
-        'is_active',
+        'banner',
+    )
+    fieldsets = (
+        (None, {'fields': ('banner', 'event_type', 'title', 'description')}),
+        ('Дата и время проведения', {'fields': (('start_date', 'end_date'), ('start_time', 'end_time'))}),
+        ('Место проведения', {'fields': ('city', 'address', 'place_name')}),
+        ('Контакты', {'fields': ('contact_phone', 'contact_url', 'event_url')}),
+        (None, {'fields': ('organizer', 'is_published')}),
     )
     inlines = (EventDanceStyleInline,)
     search_fields = ('email', 'first_name', 'last_name', 'phone', 'city', 'school')
+    exclude = ('dance_styles',)
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        return queryset.filter(is_active=True)
