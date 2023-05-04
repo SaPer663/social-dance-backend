@@ -15,7 +15,7 @@ class UserAdmin(BaseUserAdmin):
 
     add_form = CustomUserCreationForm
     list_display = ('email', 'first_name', 'last_name', 'phone', 'city', 'school')
-    search_fields = ('email', 'first_name', 'last_name', 'phone', 'city', 'school')
+    search_fields = ('email', 'first_name', 'last_name', 'phone', 'city', 'school__name')
     list_filter = ('first_name', 'last_name', 'city', 'school')
     fieldsets = (
         (None, {'fields': ('username', 'password', 'first_name', 'last_name', 'email', 'phone', 'city', 'school')}),
