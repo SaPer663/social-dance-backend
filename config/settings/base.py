@@ -1,6 +1,6 @@
-"""
-Base settings to build other settings files upon.
-"""
+from __future__ import annotations
+
+import datetime
 from pathlib import Path
 
 import environ
@@ -71,6 +71,7 @@ THIRD_PARTY_APPS = [
     'rest_framework.authtoken',
     'corsheaders',
     'drf_spectacular',
+    'djoser',
 ]
 
 LOCAL_APPS = [
@@ -270,14 +271,64 @@ CELERY_TASK_SEND_SENT_EVENT = True
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework.authentication.SessionAuthentication',
-        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': ('rest_framework.permissions.IsAuthenticatedOrReadOnly',),
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
+DJOSER = {
+    'LOGIN_FIELD': 'email',
+    'PASSWORD_RESET_CONFIRM_URL': env(
+        'PASSWORD_RESET_CONFIRM_URL', default='#api/users/reset_password_confirm/{uid}/{token}'
+    ),
+    'PASSWORD_RESET_SHOW_EMAIL_NOT_FOUND': True,
+    'SERIALIZERS': {'password_reset_confirm': 'apps.users.api.serializers.PasswordResetConfirmSerializer'},
+    'HIDE_USERS': False,
+}
+# simple JWT
+# -------------------------------------------------------------------------------
+# https://django-rest-framework-simplejwt.readthedocs.io/en/latest/settings.html
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': datetime.timedelta(seconds=env.int('SIMPLE_JWT_ACCESS_TOKEN_LIFETIME', default=60 * 60)),
+    'REFRESH_TOKEN_LIFETIME': datetime.timedelta(
+        seconds=env.int('SIMPLE_JWT_REFRESH_TOKEN_LIFETIME', default=24 * 60 * 60)
+    ),
+    'ROTATE_REFRESH_TOKENS': True,
+    'ALGORITHM': 'RS256',
+    'SIGNING_KEY': (
+        '-----BEGIN RSA PRIVATE KEY-----\n'
+        'MIICWwIBAAKBgHWknMquNrEm8BWWvZFnzoWiqvCSwc2Bb0wwlkb4ZvjT9Zyh7HFr\n'
+        '9FbmmynFyzeZW4tOhQsGk8Of54QxwYcqmDnejvfc504i85mJlgPCVwGgMXmnqbvN\n'
+        'C+UY0Ib3/qmyrq0ZUSk1DZ0fWMVDfSoBBJDaie3yKqmcts2Il99HK79tAgMBAAEC\n'
+        'gYB0vIv5czZCQ+kpAxPJHcEJSollf7tgOXg/mlcExakocOvgKa1+PymOsfZ2VRd6\n'
+        'bGsyqQ/MCRLHo/0QaG8puVKjciA2oY+mdPjVYIrgvZknWWTs4//nVTRPmKy+IiRA\n'
+        'IEa/Sl+nVX7o49L2z/WD0U4PaxTRpdSGxbNHNxARkD3L4QJBAOnjKW2KPHXB+hz3\n'
+        'ERI+5xyLPoht6AkaAUCPbDl8u5KbCIfd8yd1We/ibZ9Zmo9DiehfeRFnsrCLHcRS\n'
+        'GIoJsSsCQQCAw/U59aYMrlKT9CEbAK92V8JYh9YTYqUHmfro8xqrPsHiCu8MqCwf\n'
+        'Urbcro1OujDDWg3bSgQ0FzqTNebcD5XHAkB7VWWgNNgjBLIemg5vf6ohfC/yg3pr\n'
+        'akIkyDy6p9LFwWkjNGAne5N8kvtZn0eIqoXLeqT+D5/DxuhggSYdjHTXAkBa5vvl\n'
+        '8O9KoH4XiQ8d+vvjtcyzpyGQCeGrXh7t+UFohyNkqodcDhUn/8KsRGXpoDPwlVCW\n'
+        '8MfK5mMprbHOxQndAkEAmEXilYnzw9VxhEXlL7Lwi3DTQJHrbGjefcQdfqXSHR24\n'
+        's8oEOWEKzryDPjHy8zieb1NIQDVstIol3wlbyvXIDQ==\n'
+        '-----END RSA PRIVATE KEY-----'
+    ),
+    'VERIFYING_KEY': (
+        '-----BEGIN PUBLIC KEY-----\n'
+        'MIGeMA0GCSqGSIb3DQEBAQUAA4GMADCBiAKBgHWknMquNrEm8BWWvZFnzoWiqvCS\n'
+        'wc2Bb0wwlkb4ZvjT9Zyh7HFr9FbmmynFyzeZW4tOhQsGk8Of54QxwYcqmDnejvfc\n'
+        '504i85mJlgPCVwGgMXmnqbvNC+UY0Ib3/qmyrq0ZUSk1DZ0fWMVDfSoBBJDaie3y\n'
+        'Kqmcts2Il99HK79tAgMBAAE=\n'
+        '-----END PUBLIC KEY-----'
+    ),
+    'AUTH_HEADER_TYPES': ('Bearer',),
+    'USER_ID_FIELD': 'id',
+    'USER_ID_CLAIM': 'user',
+    'USER_AUTHENTICATION_RULE': 'rest_framework_simplejwt.authentication.default_user_authentication_rule',
+}
+
 # django-cors-headers - https://github.com/adamchainz/django-cors-headers#setup
-# CORS_URLS_REGEX = r'^/api/.*$'
+CORS_URLS_REGEX = r'^/api/.*$'
 # CORS_ALLOW_ALL_ORIGINS = True
 
 # By Default swagger ui is available only to admin user(s). You can change permission classes to change that

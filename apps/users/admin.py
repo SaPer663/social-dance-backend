@@ -18,11 +18,12 @@ class UserAdmin(BaseUserAdmin):
     search_fields = ('email', 'first_name', 'last_name', 'phone', 'city', 'school__name')
     list_filter = ('first_name', 'last_name', 'city', 'school')
     fieldsets = (
-        (None, {'fields': ('username', 'password', 'first_name', 'last_name', 'email', 'phone', 'city', 'school')}),
+        (None, {'fields': ('email', 'password', 'first_name', 'last_name', 'phone', 'city', 'school')}),
         (_('Permissions'), {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
         (_('Important dates'), {'fields': ('last_login', 'date_joined')}),
     )
-    add_fieldsets = ((None, {'classes': ('wide',), 'fields': ('username', 'password1', 'password2')}),)
+    add_fieldsets = ((None, {'classes': ('wide',), 'fields': ('email', 'password1', 'password2')}),)
+    ordering = ('email',)
 
 
 @admin.register(School)

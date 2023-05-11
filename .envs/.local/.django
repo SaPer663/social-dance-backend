@@ -3,6 +3,8 @@
 USE_DOCKER=yes
 IPYTHONDIR=/app/.ipython
 DJANGO_DEBUG=1
+SIMPLE_JWT_ACCESS_TOKEN_LIFETIME=86400
+SIMPLE_JWT_REFRESH_TOKEN_LIFETIME=2073600
 # Redis
 # ------------------------------------------------------------------------------
 REDIS_URL=redis://redis:6379/0
