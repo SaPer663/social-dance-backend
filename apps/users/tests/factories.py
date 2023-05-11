@@ -19,16 +19,11 @@ class UserFactory(DjangoModelFactory):
             extracted
             if extracted
             else Faker(
-                'password',
-                length=42,
-                special_chars=True,
-                digits=True,
-                upper_case=True,
-                lower_case=True,
+                'password', length=42, special_chars=True, digits=True, upper_case=True, lower_case=True
             ).evaluate(None, None, extra={'locale': None})
         )
         self.set_password(password)
 
     class Meta:
         model = get_user_model()
-        django_get_or_create = ['username']
+        django_get_or_create = ['email']
