@@ -14,4 +14,4 @@ class EventFilter(FilterSet):
 
     class Meta:
         model = Event
-        fields = ('city', 'organazer')
+        fields = ('city', 'organizer')
