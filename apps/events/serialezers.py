@@ -1,5 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
+from drf_extra_fields.fields import Base64ImageField
 from rest_framework import serializers
 
 from apps.events.models import DanceStyle, Event, EventDanceStyle, EventType
@@ -22,10 +23,12 @@ class EventSerializer(serializers.ModelSerializer):
     # event_type = serializers.SlugRelatedField(slug_field='name', queryset=EventType.objects)
     organizer = serializers.ReadOnlyField(source='organizer.school.name')
     dance_styles = serializers.PrimaryKeyRelatedField(many=True, queryset=DanceStyle.objects)
+    banner = Base64ImageField()
 
     class Meta:
         model = Event
         fields = (
+            'id',
             'event_type',
             'dance_styles',
             'organizer',
@@ -43,6 +46,7 @@ class EventSerializer(serializers.ModelSerializer):
             'start_time',
             'end_date',
             'end_time',
+            'banner',
         )
 
     def to_representation(self, instance):

@@ -27,3 +27,4 @@ drf-spectacular==0.26.1  # https://github.com/tfranzel/drf-spectacular
 django-filter==22.1 # https://github.com/carltongibson/django-filter/tree/main
 djoser==2.2.0 # https://github.com/sunscrapers/djoser
 djangorestframework_simplejwt==5.2.2 # https://github.com/jazzband/djangorestframework-simplejwt
+drf-extra-fields==3.4.0 # https://github.com/Hipo/drf-extra-fields

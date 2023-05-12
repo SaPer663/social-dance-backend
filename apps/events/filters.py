@@ -10,8 +10,8 @@ class EventFilter(FilterSet):
     """Фильтры мероприятий."""
 
     city = CharFilter(lookup_expr='iexact')
-    oganizer = filters.ModelChoiceFilter(queryset=User.objects.all())
+    organizer = filters.ModelChoiceFilter(queryset=User.objects.all())
 
     class Meta:
         model = Event
-        fields = ('city',)
+        fields = ('city', 'organazer')

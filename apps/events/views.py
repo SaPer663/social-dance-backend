@@ -1,4 +1,5 @@
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.pagination import PageNumberPagination
 from rest_framework.viewsets import ModelViewSet
 
 from apps.events.filters import EventFilter
@@ -13,6 +14,7 @@ class EventViewSet(ModelViewSet):
     queryset = Event.objects.all()
     filter_backends = (DjangoFilterBackend,)
     filterset_class = EventFilter
+    pagination_class = PageNumberPagination
 
     def perform_create(self, serializer):
         serializer.save(organizer=self.request.user)
