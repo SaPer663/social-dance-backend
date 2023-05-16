@@ -76,7 +76,7 @@ class Event(CoreModel):
     event_url = models.URLField('ссылка для мероприятие', blank=True, null=True)
     is_published = models.BooleanField('опубликованное', default=False)
     is_active = models.BooleanField('активное', default=True)
-    banner = models.ImageField('баннер', upload_to='events/', blank=True, null=True)
+    banner = models.ImageField('баннер', upload_to='events/', blank=True, default='events/default_image.jpg')
     start_date = models.DateField('дата начала', blank=True, null=True)
     start_time = models.TimeField('время начала', blank=True, null=True)
     end_date = models.DateField('дата окончания', blank=True, null=True)
