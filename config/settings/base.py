@@ -208,6 +208,8 @@ EMAIL_BACKEND = env('DJANGO_EMAIL_BACKEND', default='django.core.mail.backends.s
 # https://docs.djangoproject.com/en/dev/ref/settings/#email-timeout
 EMAIL_TIMEOUT = 5
 
+SITE_NAME = env('SITE_NAME', default='Example name')
+
 # ADMIN
 # ------------------------------------------------------------------------------
 # Django Admin URL.
@@ -286,6 +288,7 @@ DJOSER = {
     'PASSWORD_RESET_SHOW_EMAIL_NOT_FOUND': True,
     'SERIALIZERS': {'password_reset_confirm': 'apps.users.api.serializers.PasswordResetConfirmSerializer'},
     'HIDE_USERS': False,
+    'EMAIL': {'password_reset': 'apps.events.views.PasswordResetEmail'},
 }
 # simple JWT
 # -------------------------------------------------------------------------------
