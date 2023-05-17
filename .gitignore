@@ -275,6 +275,8 @@ dump.rdb
 
 ### Project template
 social_dance/media/
+*.jpg
+*.png
 
 .pytest_cache/
 .ipython/
