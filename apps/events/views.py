@@ -1,4 +1,6 @@
+from django.conf import settings
 from django_filters.rest_framework import DjangoFilterBackend
+from djoser.email import PasswordResetEmail as DjoserPasswordResetEmail
 from rest_framework import filters
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.viewsets import ModelViewSet
@@ -34,3 +36,12 @@ class DanceStyleViewSet(ModelViewSet):
 
     serializer_class = DanceStyleSerializer
     queryset = DanceStyle.objects.all()
+
+
+class PasswordResetEmail(DjoserPasswordResetEmail):
+    template_name = 'template/password_reset.html'
+
+    def get_context_data(self):
+        context = super().get_context_data()
+        context['default_email'] = settings.DEFAULT_FROM_EMAIL
+        return context
