@@ -1,5 +1,7 @@
+import os
+
 from config.settings.base import *  # noqa: F403
-from config.settings.base import env
+from config.settings.base import BASE_DIR, env
 
 # GENERAL
 # ------------------------------------------------------------------------------
@@ -18,6 +20,8 @@ CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'
 # EMAIL
 # ------------------------------------------------------------------------------
 # https://docs.djangoproject.com/en/dev/ref/settings/#email-host
+EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+EMAIL_FILE_PATH = os.path.join(BASE_DIR, 'sent_emails')
 EMAIL_HOST = env('EMAIL_HOST', default='mailhog')
 EMAIL_PORT = env('EMAIL_PORT', default='567')
 EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)
