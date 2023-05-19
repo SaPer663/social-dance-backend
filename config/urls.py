@@ -22,7 +22,6 @@ if settings.DEBUG:
 urlpatterns += [
     # API base url
     path('api/', include('config.api_router')),
-    path('auth/', include('djoser.urls.jwt')),
     path('api/schema/', SpectacularAPIView.as_view(), name='api-schema'),
     path('api/docs/', SpectacularSwaggerView.as_view(url_name='api-schema'), name='api-docs'),
 ]

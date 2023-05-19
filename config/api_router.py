@@ -10,7 +10,6 @@ if settings.DEBUG:
 else:
     router = SimpleRouter()
 
-# router.register('users', UserViewSet)
 router.register(r'events', EventViewSet)
 router.register(r'dances', DanceStyleViewSet)
 router.register(r'event_types', EventTypeViewSet)
@@ -21,5 +20,6 @@ urlpatterns = [
     path('users/me/', user_data),
     path('users/reset_password/', reset_password),
     path('users/reset_password_confirm/', reset_password_confirm),
+    path('auth/', include('djoser.urls.jwt')),
     path('', include(router.urls)),
 ]
