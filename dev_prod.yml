@@ -10,12 +10,16 @@ services:
   django: &django
     image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_django
+    build:
+      args:
+        - UID=${UID:-1000}
+        - GID=${GID:-1000}
     restart: unless-stopped
     depends_on:
       - postgres
     volumes:
-      - dev_prod_django_media:/app/social_dance/media
-      - dev_prod_django_static:/app/social_dance/staticfiles
+      - dev_prod_django_media:/app/social_dance/media:rw
+      - dev_prod_django_static:/var/www/django/static
     env_file:
       - ./.env
     command: /start
@@ -41,7 +45,7 @@ services:
       - ./compose/dev_prod/nginx/default.conf:/etc/nginx/conf.d/default.conf
       - ./compose/dev_prod/nginx/ssl-params.conf:/etc/nginx/ssl-params.conf
       - dev_prod_django_media:/usr/share/nginx/media:ro
-      - dev_prod_django_static:/usr/share/nginx/static:ro
+      - dev_prod_django_static:/var/html/static_backend/:ro
       - ./logs/:/var/log/nginx/
     env_file:
       - ./.env

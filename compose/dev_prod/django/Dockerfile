@@ -26,8 +26,10 @@ RUN pip wheel --wheel-dir /usr/src/app/wheels  \
 # Python 'run' stage
 FROM python as python-run-stage
 
-ARG BUILD_ENVIRONMENT=production
-ARG APP_HOME=/app
+ARG BUILD_ENVIRONMENT=production \
+  UID=1000 \
+  GID=1000 \
+  APP_HOME=/app
 
 ENV PYTHONUNBUFFERED 1
 ENV PYTHONDONTWRITEBYTECODE 1
@@ -35,8 +37,15 @@ ENV BUILD_ENV ${BUILD_ENVIRONMENT}
 
 WORKDIR ${APP_HOME}
 
-RUN addgroup --system django \
-    && adduser --system --ingroup django django
+# RUN addgroup --system django \
+#     && adduser --system --ingroup django django
+
+RUN groupadd -g "${GID}" -r django \
+  && useradd -d ${APP_HOME} -g django -l -r -u "${UID}" django \
+  && chown django:django -R ${APP_HOME} \
+  # Static and media files:
+  && mkdir -p '/var/www/django/static' '/var/www/django/media' \
+  && chown django:django '/var/www/django/static' '/var/www/django/media'
 
 
 # Install required system dependencies
