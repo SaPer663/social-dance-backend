@@ -14,7 +14,7 @@ class EventViewSet(ModelViewSet):
     """Отображение данных о мероприятии."""
 
     serializer_class = EventSerializer
-    queryset = Event.objects.all()
+    queryset = Event.objects.filter(is_active=True)
     filter_backends = (DjangoFilterBackend, filters.SearchFilter)
     filterset_class = EventFilter
     pagination_class = PageNumberPagination
