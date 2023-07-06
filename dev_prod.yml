@@ -51,7 +51,7 @@ services:
     container_name: social_dance_dev_prod_redis
 
   celeryworker:
-    # <<: *django
+    <<: *django
     image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_celeryworker
     depends_on:
@@ -61,7 +61,7 @@ services:
     command: /start-celeryworker
 
   celerybeat:
-    # <<: *django
+    <<: *django
     image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_celerybeat
     depends_on:
@@ -71,7 +71,7 @@ services:
     command: /start-celerybeat
 
   flower:
-    # <<: *django
+    <<: *django
     image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_flower
     ports:
