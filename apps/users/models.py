@@ -24,11 +24,15 @@ class School(CoreModel):
 class User(AbstractBaseUser, PermissionsMixin):
     """Модель пользователя портала."""
 
-    first_name = models.CharField('имя', max_length=150)
-    last_name = models.CharField('фамилия', max_length=150)
+    first_name = models.CharField('имя', max_length=150, null=True, blank=True)
+    last_name = models.CharField('фамилия', max_length=150, null=True, blank=True)
     email = models.EmailField('Адрес электронной почты', unique=True, max_length=255, db_index=True)
-    phone = models.CharField('Телефон', max_length=12, help_text='Телефон в формате +79876543210')
-    city = models.CharField('Город', max_length=255, help_text='Город проживания в формате: Москва')
+    phone = models.CharField(
+        'Телефон', max_length=12, help_text='Телефон в формате +79876543210', null=True, blank=True
+    )
+    city = models.CharField(
+        'Город', max_length=255, help_text='Город проживания в формате: Москва', null=True, blank=True
+    )
     school = school = models.ForeignKey(
         School,
         on_delete=models.SET_NULL,
