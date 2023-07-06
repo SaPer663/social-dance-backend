@@ -83,7 +83,7 @@ class Event(CoreModel):
     end_time = models.TimeField('время окончания', blank=True, null=True)
 
     class Meta:
-        ordering = ('-created_at',)
+        ordering = ('start_date',)
         verbose_name = 'Танцевальное мероприятие'
         verbose_name_plural = 'Танцевальные мероприятия'
 
