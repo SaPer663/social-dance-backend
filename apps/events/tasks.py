@@ -8,6 +8,7 @@ from config import celery_app
 
 @celery_app.task
 def util_event():
+    """Изменяет статус мероприятия на не активное на следующие сутки после его проведения."""
     now = datetime.now().date()
     events_to_utilize = Event.objects.filter(
         Q(start_date__lt=now, is_active=True, end_date=None) | Q(end_date__lt=now, is_active=True)
