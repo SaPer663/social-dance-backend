@@ -10,10 +10,6 @@ services:
   django: &django
     image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_django
-    build:
-      args:
-        - UID=${UID:-1000}
-        - GID=${GID:-1000}
     restart: unless-stopped
     depends_on:
       - postgres
@@ -55,8 +51,8 @@ services:
     container_name: social_dance_dev_prod_redis
 
   celeryworker:
-    <<: *django
-    image: social_dance_dev_prod_celeryworker
+    # <<: *django
+    image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_celeryworker
     depends_on:
       - redis
@@ -65,8 +61,8 @@ services:
     command: /start-celeryworker
 
   celerybeat:
-    <<: *django
-    image: social_dance_dev_prod_celerybeat
+    # <<: *django
+    image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_celerybeat
     depends_on:
       - redis
@@ -75,8 +71,8 @@ services:
     command: /start-celerybeat
 
   flower:
-    <<: *django
-    image: social_dance_dev_prod_flower
+    # <<: *django
+    image: kalyagina/social_dance_dev_prod_django:latest
     container_name: social_dance_dev_prod_flower
     ports:
       - "5555:5555"
