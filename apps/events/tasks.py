@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from django.core.files.storage import default_storage
 from django.db.models import Q
 
 from apps.events.models import Event
@@ -17,3 +18,5 @@ def util_event():
     for event in events_to_utilize:
         event.is_active = False
         event.save()
+        if event.banner and default_storage.exists(event.banner.name):
+            default_storage.delete(event.banner.name)
