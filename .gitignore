@@ -283,3 +283,8 @@ social_dance/media/
 .env
 .envs/*
 !.envs/.local/
+
+# Certificates
+
+self.crt
+self.key
