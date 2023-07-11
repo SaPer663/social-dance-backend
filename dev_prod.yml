@@ -40,6 +40,8 @@ services:
     volumes:
       - ./compose/dev_prod/nginx/default.conf:/etc/nginx/conf.d/default.conf
       - ./compose/dev_prod/nginx/ssl-params.conf:/etc/nginx/ssl-params.conf
+      - ./certs/self.crt:/etc/ssl/certs/self.crt
+      - ./certs/self.key:/etc/ssl/certs/self.key
       - dev_prod_django_media:/usr/share/nginx/media:ro
       - dev_prod_django_static:/usr/share/nginx/static:ro
       - ./logs/:/var/log/nginx/
