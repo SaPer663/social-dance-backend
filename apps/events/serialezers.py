@@ -20,8 +20,6 @@ class DanceStyleSerializer(serializers.ModelSerializer):
 class EventSerializer(serializers.ModelSerializer):
     """Сериализатор данных о мероприятии."""
 
-    # event_type = serializers.SlugRelatedField(slug_field='name', queryset=EventType.objects)
-    organizer = serializers.ReadOnlyField(source='organizer.school.name')
     dance_styles = serializers.PrimaryKeyRelatedField(many=True, queryset=DanceStyle.objects)
     banner = Base64ImageField()
 
