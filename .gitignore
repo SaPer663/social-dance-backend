@@ -288,3 +288,4 @@ social_dance/media/
 
 self.crt
 self.key
+self.cert
